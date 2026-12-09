@@ -1,0 +1,61 @@
+name: Build and publish release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate version and release notes
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
+          $tag = 'v' + $version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $tag) { throw 'Tag and version.json differ.' }
+          if (!(Test-Path -LiteralPath ('releases/' + $tag + '.md'))) { throw 'Bilingual release notes are missing.' }
+          'RELEASE_TAG=' + $tag | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build and verify embedded vendor files
+        shell: powershell
+        run: .\build.ps1
+      - name: Verify shipped EXE and render interface
+        shell: powershell
+        run: .\verify.ps1
+      - name: Upload assets and publish
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
+          $tag = $env:RELEASE_TAG
+          gh release view $tag --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) { throw 'This release already exists. Create a new version instead of overwriting it.' }
+          $assets = @(
+            ('dist/USBSerialDriverSetup-v' + $version + '.exe'),
+            'dist/SHA256SUMS.txt',
+            'dist/release-info.json',
+            'dist/driver-files.sha256',
+            'dist/verification-report.txt',
+            'dist/verification-report.png',
+            'dist/驱动安装使用说明.txt',
+            'dist/USAGE.md',
+            'dist/USAGE.en.md'
+          )
+          foreach ($asset in $assets) { if (!(Test-Path -LiteralPath $asset)) { throw ('Missing asset: ' + $asset) } }
+          gh release create $tag @assets --verify-tag --draft --title ($tag + ' · USB 串口驱动安装器 / USB Serial Driver Installer') --notes-file ('releases/' + $tag + '.md')
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation or asset upload failed.' }
+          gh release edit $tag --draft=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed.' }

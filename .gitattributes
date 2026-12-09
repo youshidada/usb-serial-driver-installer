@@ -1,0 +1,10 @@
+* text=auto
+*.ps1 text eol=crlf
+*.cs text eol=lf
+*.xaml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+# Vendor checksums and signatures require the original bytes on every OS.
+drivers/** -text
+prolific-4500.iss -text
