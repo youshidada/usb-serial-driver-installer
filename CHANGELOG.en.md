@@ -10,6 +10,7 @@
 - Added consistent version numbers to the window, EXE properties and release filenames.
 - Added Chinese and English introductions, usage guides, changelogs and release notes.
 - Added automatic tagged releases with SHA256 checksums, build information and verification reports.
+- Used ASCII release filenames so the Chinese usage attachment retains a descriptive name on GitHub.
 
 ## 1.0.0 — 2026-12-09 (local build)
 

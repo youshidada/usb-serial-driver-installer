@@ -115,6 +115,7 @@ if ($LASTEXITCODE -ne 0) { throw "Compilation failed: $LASTEXITCODE" }
 $versionedExe = Join-Path $OutputDirectory ('USBSerialDriverSetup-v' + $releaseVersion + '.exe')
 Copy-Item -LiteralPath $outputExe -Destination $versionedExe -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot '使用说明.txt') -Destination (Join-Path $OutputDirectory '驱动安装使用说明.txt') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot '使用说明.txt') -Destination (Join-Path $OutputDirectory 'USAGE.zh-CN.txt') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'docs\USAGE.en.md') -Destination (Join-Path $OutputDirectory 'USAGE.en.md') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'docs\USAGE.md') -Destination (Join-Path $OutputDirectory 'USAGE.md') -Force
 Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $OutputDirectory 'driver-files.sha256') -Force
