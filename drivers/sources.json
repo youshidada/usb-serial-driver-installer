@@ -1,0 +1,34 @@
+[
+  {
+    "id": "wchmulti",
+    "version": "2.2.2025.03",
+    "url": "https://file.wch.cn/download/file?id=270",
+    "archive": "USBMSER.EXE",
+    "selected": "WIN 10&11&2016&2019",
+    "sha256": "EF62BF28E9A310A8C30A22226DEEB3E8A4B250457821A6BE386B7C91F2A53B71"
+  },
+  {
+    "id": "maxlinear",
+    "version": "2.7.0.0",
+    "url": "https://www.maxlinear.com/Document/index?id=23338&languageid=1033&type=Software%3A%20Drivers&partnumber=XR21V1410",
+    "archive": "XR21x_Win10_V2.7.0.0.zip",
+    "selected": "XR21_Win10_V2.7.0.0",
+    "sha256": "3A939E586DAB3D756CEE8839CE9C19B099084A566E029CFF9A1E34D8F62F8C0B"
+  },
+  {
+    "id": "stlink",
+    "version": "2.0.2",
+    "url": "https://community.st.com/topic/trackAttachment?file_uuid=6a4a63e8-6ed8-9a75-9771-2fb58d5226f3&redirect=1",
+    "archive": "stsw-link009-community.zip",
+    "selected": "complete original archive",
+    "sha256": "DF015C7760F974E9DA0F4C5A098D62C72157EA45CD0E80694EB47AB7EF28352B"
+  },
+  {
+    "id": "wchpcie",
+    "version": "1.6.2025.05",
+    "url": "https://file.wch.cn/download/file?id=157",
+    "archive": "CH38XDRV.ZIP",
+    "selected": "CH38XDRV/DRV_28S/WIN 10&11&2016&2019",
+    "sha256": "B603B2CF9F7E6228E5362FB5A5E6375C71288570A992AFAF6FD6DA892FE824C4"
+  }
+]

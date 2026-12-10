@@ -25,7 +25,9 @@ jobs:
       - name: Validate version and release notes
         shell: pwsh
         run: |
-          $version = (Get-Content version.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
+          $metadata = Get-Content version.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($metadata.channel -eq 'preview') { throw 'Local preview is awaiting user acceptance and must not be published.' }
+          $version = $metadata.version
           $tag = 'v' + $version
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $tag) { throw 'Tag and version.json differ.' }
           if (!(Test-Path -LiteralPath ('releases/' + $tag + '.md'))) { throw 'Bilingual release notes are missing.' }
@@ -50,6 +52,7 @@ jobs:
             'dist/driver-files.sha256',
             'dist/verification-report.txt',
             'dist/verification-report.png',
+            'dist/verification-report-manual.png',
             'dist/USAGE.zh-CN.txt',
             'dist/USAGE.md',
             'dist/USAGE.en.md'

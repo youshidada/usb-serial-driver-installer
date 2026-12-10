@@ -1,36 +1,40 @@
-# 构建与发布
+# 构建与测试
 
 **中文** | [English](DEVELOPMENT.en.md)
 
-在 Windows 中使用系统 .NET Framework 4.x C# 编译器构建；无需安装 Node.js 或 Python。克隆仓库后在根目录执行：
+当前正式版为 v1.2.1。version.json 的 channel 为 stable；开发中的 preview 版本会被公开发布工作流拒绝。
+
+在 Windows 仓库根目录执行：
 
 ~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1
 ~~~
 
-构建脚本从 version.json 读取唯一的应用版本，生成程序集和 Windows 清单版本，并输出到 dist。原始驱动来自 drivers 的 01 至 05 目录，构建前对每个文件比对 SHA256校验.txt，并检查 CAT / EXE 的数字签名。旧系统和仅适用于某台电脑的备份不参与安装流程。程序安装前再次校验全部 86 个内置文件。
+构建使用系统 .NET Framework 4.x C# 编译器。driver-catalog.json 定义品牌、名称、版本与各架构的安装入口；构建脚本从原始 INF 的型号条目提取完整硬件 ID，保留更具体的 REV / MI 信息，忽略注释与纯并口型号。原始驱动不被修改，安装前后都遵循 Windows 的匹配规则。
 
-verify.ps1 使用最终 EXE 的自检模式，验证资源解压、x86/x64/ARM64 选择逻辑、默认全选、单项取消、空选禁用和选择参数校验，同时生成实际 WPF 控件的截图。它不会请求提权或执行设备驱动安装。
+本版校验 129 个厂商文件的 SHA256 和 CAT / EXE 签名，并附带同版本 Prolific 原厂应答文件，共 130 个内置文件。版本号由 version.json 生成到程序集、Windows 清单、窗口标题和输出文件名；日期也显示在标题中。
 
-## 发布新版本
+## 模块
 
-1. 修改 version.json 中的版本和日期，更新 CHANGELOG.md、CHANGELOG.en.md、使用说明以及对应的 releases/v版本号.md。
-2. 本地构建、自检，检查界面截图，然后提交代码。
-3. 创建与 version.json 完全一致的版本标签并推送，例如：
+- Catalog.cs：读取内嵌目录，以完整硬件 ID 匹配并选择更具体的型号。
+- DeviceScanner.cs：通过 SetupAPI 枚举在场设备，读取硬件 ID、Config Manager 状态和已装版本，不打开 COM 端口。
+- Installation.cs：安装流程和可替换后端，自动计划只接受问题码 28、精确匹配和架构适用的设备。
+- Installer.cs / Installer.xaml：默认自动检测页、按厂家多行多列平铺的手动页、版本日期和 GitHub 链接。
+- SelfTest.cs：资源、匹配、自动计划、拔出/新增子设备、手动选择、只读实机扫描和界面检查。
 
-~~~powershell
-git tag -a v1.1.0 -m "Release v1.1.0"
-git push origin main
-git push origin v1.1.0
-~~~
+自检会验证默认窗口下 9 项驱动都已布局且无需展开、滚动。如果当前图形会话连独立纯色探针也无法渲染，报告会明确记录 PNG 预览不可用，并移除该路径上的旧预览；控件与布局检查仍执行。正式发布流程仍要求本次构建的截图附件存在。
 
-GitHub Actions 验证标签与应用版本一致后，在 Windows 上构建并自检；全部通过才创建草稿 Release，上传带版本号的 EXE、SHA256SUMS.txt、构建信息、使用说明、自检记录和截图，最后公开发布。工作流会拒绝覆盖已有版本。工作流运行和 Git 提交可追踪每次发布的源代码与验证结果。
+## 安装边界
 
-## 安装实现
+自动模式在管理员授权后重新扫描。普通 INF 用 [PnPUtil](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax) 先入驱动库，不附加 /install；随后重新确认设备仍缺失、型号仍匹配，再用 [DiInstallDevice](https://learn.microsoft.com/en-us/windows/win32/api/newdev/nf-newdev-diinstalldevice) 针对该设备实例安装。最多检查三轮新出现的同包串口子设备，不对未知设备强制绑定。
 
-CP210x、WCH 与 FTDI 使用 [Windows PnPUtil](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax) 的 /add-driver <具体INF> /install。FTDI 按顺序处理总线和串口 INF；WCH 使用 WIN 1X 目录，保留原始 INF 和 CAT。
+手动模式仅处理用户勾选的包，使用 /add-driver <INF> /install。Prolific 使用原厂 InstallShield 静默安装及原厂应答文件，核对退出码和 ResultCode=0；厂商程序可能同时处理该系列其他匹配设备。已有安装的维护流程不接受该应答文件时，报告未完成并保留原厂向导。
 
-Prolific 应答文件来自原厂 4.5.0.0 安装包的只解压模式。按照 [InstallShield 参数说明](https://docs.revenera.com/installshield30helplib/helplibrary/IHelpSetup_EXECmdLine.htm) 使用 /s /Clone_wait /f1 和 /f2，核对程序返回值及 ResponseResult 的 ResultCode。缺少成功记录时报告未完成，保留原厂向导供手动处理。
+所有真实驱动操作只在用户点击安装并获得管理员权限后执行。自检使用模拟后端验证流程；实机部分只读扫描，不更改设备驱动。最终安装后重新检测，分别报告剩余缺失和其他设备异常。
 
-解压和日志写入 %ProgramData%/USBSerialDriverSetup/ 的独立运行目录。缓存父目录限制为管理员及 SYSTEM 可写、普通用户只读。测试不能替代目标电脑上的真实设备验收。
+安装后的状态确认由两种安装模式共享：每次等待 600 毫秒，至少 4 次，要求连续 3 份目标设备状态快照一致且正常。存在异常或缺少已见目标时最多等待 20 次；持续错误仍显示错误，检测失败、状态变化或目标消失则返回待确认。稳定比较包括实例 ID、问题码、驱动版本和服务名，不比较扫描时间。确认阶段只读，不重复安装。
+
+## 发布
+
+确认要发布后，更新 channel 与中英文记录、核对版本，提交代码并推送对应的 v版本号 标签。工作流构建、自检、上传附件后发布；本地 preview 不会直接公开。日志及源提交哈希随正式构建记录保留。

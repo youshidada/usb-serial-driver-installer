@@ -1,0 +1,203 @@
+[
+  {
+    "Id": "ch340",
+    "Brand": "沁恒 WCH",
+    "Name": "CH340 / CH341",
+    "Description": "常用 USB 转串口",
+    "Version": "3.9.2024.09",
+    "Badge": "CH",
+    "Color": "#DCF3ED",
+    "Folder": "02_CH340_CH341",
+    "InstallFiles": {
+      "x86": [
+        "02_CH340_CH341/WIN 1X/CH341SER.INF"
+      ],
+      "x64": [
+        "02_CH340_CH341/WIN 1X/CH341SER.INF"
+      ],
+      "ARM64": [
+        "02_CH340_CH341/WIN 1X/CH341SER.INF"
+      ]
+    }
+  },
+  {
+    "Id": "ch343",
+    "Brand": "沁恒 WCH",
+    "Name": "CH343 / CH910x",
+    "Description": "CH342 / CH343 / CH347 / CH9102 等",
+    "Version": "2.1.2025.08",
+    "Badge": "CH",
+    "Color": "#E0F1F8",
+    "Folder": "04_CH343_CH910x",
+    "InstallFiles": {
+      "x86": [
+        "04_CH343_CH910x/Driver/WIN 1X/CH343SER.INF"
+      ],
+      "x64": [
+        "04_CH343_CH910x/Driver/WIN 1X/CH343SER.INF"
+      ],
+      "ARM64": [
+        "04_CH343_CH910x/Driver/WIN 1X/CH343SER.INF"
+      ]
+    }
+  },
+  {
+    "Id": "wchmulti",
+    "Brand": "沁恒 WCH",
+    "Name": "CH348 / CH9344",
+    "Description": "USB 多串口扩展 · 总线与串口",
+    "Version": "2.2.2025.03",
+    "Badge": "WM",
+    "Color": "#E0F1F8",
+    "Folder": "06_WCH_MultiSerial",
+    "InstallFiles": {
+      "x86": [
+        "06_WCH_MultiSerial/UMCOMBus.INF",
+        "06_WCH_MultiSerial/USBCOM.inf"
+      ],
+      "x64": [
+        "06_WCH_MultiSerial/UMCOMBus.INF",
+        "06_WCH_MultiSerial/USBCOM.inf"
+      ],
+      "ARM64": [
+        "06_WCH_MultiSerial/UMCOMBus.INF",
+        "06_WCH_MultiSerial/USBCOM.inf"
+      ]
+    }
+  },
+  {
+    "Id": "wchpcie",
+    "Brand": "沁恒 WCH",
+    "Name": "CH382 / CH384",
+    "Description": "PCIe 多串口卡 · 总线与串口",
+    "Version": "1.6.2025.05",
+    "Badge": "PC",
+    "Color": "#E0F1F8",
+    "Folder": "09_WCH_PCIe",
+    "InstallFiles": {
+      "x86": [
+        "09_WCH_PCIe/CH38MDRV.INF",
+        "09_WCH_PCIe/EMPORTS.INF"
+      ],
+      "x64": [
+        "09_WCH_PCIe/CH38MDRV.INF",
+        "09_WCH_PCIe/EMPORTS.INF"
+      ]
+    }
+  },
+  {
+    "Id": "cp210x",
+    "Brand": "Silicon Labs",
+    "Name": "CP210x",
+    "Description": "CP2102 / CP2104 / CP2105 / CP2108 等",
+    "Version": "11.5.0.417",
+    "Badge": "CP",
+    "Color": "#E4EDFF",
+    "Folder": "01_CP210x",
+    "InstallFiles": {
+      "x86": [
+        "01_CP210x/silabser.inf"
+      ],
+      "x64": [
+        "01_CP210x/silabser.inf"
+      ],
+      "ARM64": [
+        "01_CP210x/silabser.inf"
+      ]
+    }
+  },
+  {
+    "Id": "ftdi",
+    "Brand": "FTDI",
+    "Name": "FTDI USB Serial",
+    "Description": "FT232 / FT2232 / FT4232 · 总线与串口",
+    "Version": "2.12.36.20",
+    "Badge": "FT",
+    "Color": "#ECE6FC",
+    "Folder": "03_FTDI",
+    "InstallFiles": {
+      "x86": [
+        "03_FTDI/ftdibus.inf",
+        "03_FTDI/ftdiport.inf"
+      ],
+      "x64": [
+        "03_FTDI/ftdibus.inf",
+        "03_FTDI/ftdiport.inf"
+      ]
+    }
+  },
+  {
+    "Id": "pl2303",
+    "Brand": "Prolific",
+    "Name": "PL2303 / PL23xx",
+    "Description": "原厂安装程序 · 处理本系列设备",
+    "Version": "4.5.0.0",
+    "Badge": "PL",
+    "Color": "#FFF0DA",
+    "Folder": "05_PL2303",
+    "InstallFiles": {
+      "x86": [
+        "05_PL2303/PL23XX-M_LogoDriver_Setup_4500_20250808.exe",
+        "05_PL2303/setup.iss"
+      ],
+      "x64": [
+        "05_PL2303/PL23XX-M_LogoDriver_Setup_4500_20250808.exe",
+        "05_PL2303/setup.iss"
+      ],
+      "ARM64": [
+        "05_PL2303/PL23XX-M_LogoDriver_Setup_4500_20250808.exe",
+        "05_PL2303/setup.iss"
+      ]
+    },
+    "HardwareIds": [
+      "USB\\VID_067B&PID_2303",
+      "USB\\VID_067B&PID_23A3",
+      "USB\\VID_067B&PID_23B3",
+      "USB\\VID_067B&PID_23C3",
+      "USB\\VID_067B&PID_23D3",
+      "USB\\VID_067B&PID_23E3",
+      "USB\\VID_067B&PID_23F3",
+      "USB\\VID_067B&PID_2323"
+    ]
+  },
+  {
+    "Id": "maxlinear",
+    "Brand": "MaxLinear / Exar",
+    "Name": "XR21 USB UART",
+    "Description": "XR21V1410 / 1412 / 1414 等",
+    "Version": "2.7.0.0",
+    "Badge": "XR",
+    "Color": "#FFE6EC",
+    "Folder": "07_MaxLinear_XR21",
+    "InstallFiles": {
+      "x86": [
+        "07_MaxLinear_XR21/x86/xrusbser.inf"
+      ],
+      "x64": [
+        "07_MaxLinear_XR21/x64/xrusbser.inf"
+      ]
+    }
+  },
+  {
+    "Id": "stlink",
+    "Brand": "STMicroelectronics",
+    "Name": "ST-LINK",
+    "Description": "虚拟串口 / 调试 / Bridge 接口",
+    "Version": "2.0.2",
+    "Badge": "ST",
+    "Color": "#E3EDF7",
+    "Folder": "08_STLink",
+    "InstallFiles": {
+      "x86": [
+        "08_STLink/stlink_VCP.inf",
+        "08_STLink/stlink_dbg_winusb.inf",
+        "08_STLink/stlink_bridge_winusb.inf"
+      ],
+      "x64": [
+        "08_STLink/stlink_VCP.inf",
+        "08_STLink/stlink_dbg_winusb.inf",
+        "08_STLink/stlink_bridge_winusb.inf"
+      ]
+    }
+  }
+]

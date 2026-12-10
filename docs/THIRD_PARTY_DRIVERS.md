@@ -15,3 +15,16 @@ This repository bundles the following vendor driver files. Driver contents, cata
 原始文件校验值见 drivers/SHA256校验.txt。Prolific 的 prolific-4500.iss 来自同一原厂 EXE 的 /extract_all 结果，GUID 与安装包一致。只整理驱动运行所需的公开厂商包，不包含开发电脑的已安装驱动备份。
 
 Original hashes are recorded in drivers/SHA256校验.txt. prolific-4500.iss was extracted from the same Prolific EXE and uses its matching product GUID. Installed-driver backups from the development computer are excluded.
+
+## v1.2.1 新增包 / Additional packages
+
+以下包已经下载并核验原厂目录签名，保持其 INF / CAT / SYS 和附带文件原样，正式包含在 v1.2.1 中。下载存档 SHA256 与选用目录记录见 drivers/sources.json。
+
+These packages were obtained and their vendor catalog signatures validated. Original files are preserved and included in v1.2.1. Archive hashes and selected directories are recorded in drivers/sources.json.
+
+| 驱动 / Package | 版本 / Version | 来源 / Source |
+| --- | --- | --- |
+| WCH CH348 / CH9344 | 2.2.2025.03 | [WCH USBMSER official download](https://file.wch.cn/download/file?id=270), Windows 10/11 driver directory |
+| MaxLinear / Exar XR21 | 2.7.0.0 | [MaxLinear official package](https://www.maxlinear.com/Document/index?id=23338&languageid=1033&type=Software%3A%20Drivers&partnumber=XR21V1410) |
+| ST-LINK VCP / debug / bridge | 2.0.2 | [ST official community attachment](https://community.st.com/others-hardware-and-software-57/page-not-found-for-all-software-firmware-upgrades-drivers-159141), catalogs signed by STMicroelectronics |
+| WCH CH382 / CH384 PCIe | 1.6.2025.05 | [WCH CH38XDRV official download](https://file.wch.cn/download/file?id=157), DRV_28S Windows 10/11 directory with bus and child serial-port models |

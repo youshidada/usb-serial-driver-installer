@@ -2,40 +2,46 @@
 
 **中文** | [English](README.en.md)
 
-一个小巧的 Windows USB 串口驱动离线安装器。打开后自动识别 Windows 版本和处理器架构，默认勾选当前系统适用的驱动；可以取消任意项目，再一键安装。
+自动检测设备缺少的串口驱动，也可以按厂家平铺勾选安装。所有驱动文件内置在一个 Windows EXE 中，可离线使用。
 
-[下载安装包](https://github.com/youshidada/usb-serial-driver-installer/releases/latest) · [使用说明](docs/USAGE.md) · [更新记录](CHANGELOG.md) · [构建与发布](docs/DEVELOPMENT.md)
+当前正式版本为 **v1.2.1**，更新时间 **2026-12-10**。修复安装后短暂显示串口异常的问题，安装结束会自动复检设备状态。
 
-![紧凑版安装界面](assets/installer.png)
+[GitHub 项目](https://github.com/youshidada/usb-serial-driver-installer) · [已发布版本](https://github.com/youshidada/usb-serial-driver-installer/releases/latest) · [使用说明](docs/USAGE.md) · [更新记录](CHANGELOG.md) · [构建说明](docs/DEVELOPMENT.md)
 
-## 使用
+![自动检测页面](assets/installer.png)
 
-1. 在 Releases 下载名称以 USBSerialDriverSetup 开头的 EXE。
-2. 复制到目标 Windows 电脑，双击打开。无需复制其他文件、安装 Node.js 或 Python，也不需要下载驱动。
-3. 保留默认勾选，或取消不需要的驱动，然后点击“一键安装所选驱动”。
-4. 允许 Windows 管理员授权，等待各项处理完成。
-5. 重新插拔设备，在设备管理器的“端口 (COM 和 LPT)”中查看 COM 号。
+## 自动检测
 
-## 内置驱动
+打开后默认扫描已连接设备，显示设备名称、硬件 ID、驱动版本和状态。“自动安装缺失驱动”只处理确实缺少驱动、有精确匹配包且架构适用的设备。正常、已禁用、其他异常和未知型号不会混入自动安装计划。管理员授权后重新检测，安装完成后再次检查设备。
 
-| 驱动 | 版本 | 包含架构 |
+普通 INF 驱动先加入系统驱动库，再安装到仍缺失的设备实例。Prolific 使用原厂安装程序，可能同时处理本系列的其他匹配设备。程序会报告剩余缺失和其他异常，不把驱动包已添加等同于实机通信已验证。
+
+安装后自动等待并连续确认设备状态，避免刚安装完成时的短暂异常。等待至少约 2.4 秒；未就绪时最多等待约 12 秒，持续异常或设备消失仍会明确提示。此阶段不重复安装驱动。
+
+## 手动安装
+
+第二个 Tab 按厂家分区，以多行多列平铺 **驱动名称、型号、版本和复选框**，无需展开即可选择。默认不勾选任何项目；“全选 / 清空”只操作当前架构可用的项目。
+
+![手动安装页面](assets/manual.png)
+
+| 厂家 | 驱动名称 / 型号 | 版本 |
 | --- | --- | --- |
-| Silicon Labs CP210x | 11.5.0.417 | x86 / x64 / ARM64 |
-| WCH CH340 / CH341 | 3.9.2024.09 | x86 / x64 / ARM64 |
-| FTDI 总线及串口 | 2.12.36.20 | x86 / x64 |
-| WCH CH343 / CH910x | 2.1.2025.08 | x86 / x64 / ARM64 |
-| Prolific PL2303 / PL23xx | 原厂安装包 4.5.0.0 | 原厂程序选择匹配版本 |
+| 沁恒 WCH | CH340 / CH341 | 3.9.2024.09 |
+| 沁恒 WCH | CH343 / CH910x | 2.1.2025.08 |
+| 沁恒 WCH | CH348 / CH9344 多串口 | 2.2.2025.03 |
+| 沁恒 WCH | CH382 / CH384 PCIe | 1.6.2025.05 |
+| Silicon Labs | CP210x | 11.5.0.417 |
+| FTDI | USB Serial 总线与串口 | 2.12.36.20 |
+| Prolific | PL2303 / PL23xx 原厂程序 | 4.5.0.0 |
+| MaxLinear / Exar | XR21 USB UART | 2.7.0.0 |
+| STMicroelectronics | ST-LINK 虚拟串口 / 调试 / Bridge | 2.0.2 |
 
-系统要求为 Windows 10 1803（17134）及以上或 Windows 11，并保留系统自带的 .NET Framework 桌面组件。ARM64 运行也取决于目标系统的 .NET Framework 支持；本机验证使用 x64，其他架构仅验证了选择逻辑。
+## 系统与记录
 
-## 版本与记录
+支持 Windows 10 1803 及以上、Windows 11，以及系统 .NET Framework 桌面组件。x86 / x64 包含 9 类驱动，ARM64 有 5 类可选；运行也取决于目标系统的 .NET Framework 支持。
 
-每个正式版本包含版本标签、中文和英文发布说明、带版本号的 EXE、SHA256 校验文件、构建信息和验证报告。完整变更保存在 [中文更新记录](CHANGELOG.md) 与 [English changelog](CHANGELOG.en.md)。推送与 version.json 一致的版本标签后，GitHub Actions 自动构建、校验并发布 Release；同一版本不会自动覆盖。
+标题显示版本和更新时间，窗口底部的 GitHub 地址可以点击访问。中英文说明通过页面上方的语言链接切换。日志和解压文件位于 %ProgramData%/USBSerialDriverSetup/。
 
-## 安装说明
+构建时检查 129 个原厂文件的 SHA256 和 CAT / EXE 签名，安装前再次验证 130 个内置文件。自检覆盖缺失计划、异常排除、设备拔出、新增子设备、安装后状态确认和界面操作；尚未完成全部九类驱动在多台实体电脑上的验收。
 
-“已添加 / 已存在”表示驱动包已加入系统或系统已有该包。实机识别结果取决于芯片、硬件 ID 和 Windows 的驱动匹配，不代表未连接设备已通过实测。PL2303 的旧版 TA/TB 芯片不支持 Windows 11；已有 Prolific 安装可能进入维护流程，需要根据日志运行保留的原厂向导。
-
-主安装器尚未使用发布者证书签名，Windows 可能提示“未知发布者”。原厂驱动签名保持原样，构建时检查原始 SHA256 和 CAT / EXE 签名，安装前再次校验内置文件。日志和解压文件保存在 %ProgramData%/USBSerialDriverSetup/，安装器不会主动重启电脑。
-
-本项目已验证资源校验、架构选择和界面操作，尚未完成多台实体电脑的实际驱动安装验收。第三方驱动的来源、原厂许可与说明见 [第三方驱动记录](docs/THIRD_PARTY_DRIVERS.md)。
+主安装器尚未使用发布者证书签名，原厂签名保持原样。安装器不会主动重启电脑。第三方来源与许可记录见 [驱动来源](docs/THIRD_PARTY_DRIVERS.md)。

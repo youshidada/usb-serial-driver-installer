@@ -2,28 +2,30 @@
 
 [中文](USAGE.md) | **English**
 
-Download the versioned EXE from [Releases](https://github.com/youshidada/usb-serial-driver-installer/releases/latest), copy it to a Windows computer, and open it. No external driver directory or development runtime is needed.
+The current stable version is v1.2.1, updated 2026-12-10. Copy the standalone EXE to the target Windows computer; driver files are embedded.
 
-## Interface labels
+## Automatic detection
 
-| Chinese label | Meaning |
-| --- | --- |
-| 选择需要的驱动 | Select driver packages |
-| 全选 / 取消 | Select all / deselect all |
-| 一键安装所选驱动 | Install selected drivers |
-| 准备就绪 | Ready |
-| 等待安装 / 正在安装 | Waiting / installing |
-| 已添加 / 已存在 | Package added or already present |
-| 未完成 · 查看日志 | Not completed; check the log |
-| 设备管理器 | Device Manager |
-| 安装日志 | Installation log |
+The first tab, 自动检测, scans connected devices, complete hardware IDs, installed driver versions and device status. Click 重新检测 to refresh after connecting a device. The scan itself does not install drivers.
 
-Compatible packages are checked by default. Deselect any packages you do not want, then click the blue install button and approve the Windows administrator prompt. On ARM64, the bundled FTDI package is unavailable and cannot be selected. The other driver files include ARM64 support, subject to the vendor's chip and OS requirements.
+The blue 自动安装缺失驱动 button requests administrator elevation and builds a fresh plan. Only devices reporting a missing driver (Windows problem code 28), with an exact bundled match and a supported architecture, are eligible. Healthy, disabled, otherwise abnormal and unknown devices are excluded. Multiple devices sharing a package are deduplicated; new serial child devices are checked after bus installation.
 
-When installation finishes, reconnect your USB device and look under Device Manager → Ports (COM & LPT). COM numbers can differ between computers or USB ports.
+For INF packages, automatic mode stages the files and asks Windows to install the best matching staged driver on the missing device instance. Prolific uses its original vendor installer, which may also service other matching Prolific devices. The final scan reports remaining missing drivers and other device errors separately. A healthy driver state does not verify physical serial communication.
 
-The wrapper requires Windows 10 1803 or later, or Windows 11, with the built-in .NET Framework desktop components. Its UI currently uses Chinese. It is not publisher-signed; vendor driver signatures are preserved. The wrapper does not initiate a reboot; save your work and restart manually if Windows reports that one is required.
+Both modes display “正在确认设备状态” (confirming device state) after installation. Read-only scans wait for at least approximately 2.4 seconds and require three consecutive healthy stable snapshots before finishing early. Unready devices are checked up to 20 times, with approximately 12 seconds of waiting. Persistent errors remain errors; absent devices or changing state are reported as unconfirmed.
 
-Logs and extracted vendor files are retained in %ProgramData%/USBSerialDriverSetup/<date-id>/. For PL2303, the wrapper checks the vendor program's exit status and its silent-install result log. If an existing installation changes the vendor maintenance flow, open the retained vendor EXE in Drivers/05_PL2303 and follow its wizard.
+## Manual installation
 
-Older PL2303 TA/TB chips do not support Windows 11. Adding a package to the Windows driver store does not prove that a disconnected device is functional. Local checks cover bundle integrity and UI behavior; physical installation on multiple target computers remains unverified.
+The second tab, 手动安装, shows driver names, models, versions and checkboxes in a flat grid grouped by brand. Select packages directly without expanding a group; none are checked by default. 全选 / 清空 selects or clears packages available for the current architecture.
+
+WCH groups CH340/CH341, CH343/CH910x, CH348/CH9344 and CH382/CH384 together. Silicon Labs, FTDI, Prolific, MaxLinear / Exar and STMicroelectronics have separate groups: nine families across six brands.
+
+Click 安装所选驱动, approve elevation, and reconnect the device afterward. Check its COM number under Device Manager → Ports (COM & LPT).
+
+## Project and logs
+
+The title shows the version and update date. The clickable [GitHub project link](https://github.com/youshidada/usb-serial-driver-installer) at the bottom opens the repository for updates and issue reports. The interface currently uses Chinese; documentation provides Chinese / English navigation links.
+
+Logs and extracted files remain under %ProgramData%/USBSerialDriverSetup/<date-id>/. Existing Prolific installations may use a different maintenance flow; if automatic installation fails, consult its log and use the retained vendor wizard.
+
+Requires Windows 10 1803 or later / Windows 11 and the built-in .NET Framework desktop components. The wrapper is not publisher-signed; vendor signatures remain unchanged. The application does not initiate a restart. Self-tests do not install real device drivers; full hardware coverage across all bundled driver families is not yet verified.

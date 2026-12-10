@@ -1,36 +1,40 @@
-# Build and release
+# Build and test
 
 [中文](DEVELOPMENT.md) | **English**
 
-Build on Windows using the system .NET Framework 4.x C# compiler. Node.js and Python are unnecessary. From the repository root:
+The current stable release is v1.2.1. The stable channel in version.json permits publication; development preview builds are rejected by the release workflow.
+
+From the repository root on Windows:
 
 ~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1
 ~~~
 
-The build reads the application version from version.json, generates assembly and Windows manifest versions, and writes outputs to dist. Driver inputs are the five packages under drivers. Every vendor file is checked against the original checksum manifest; CAT / EXE Authenticode signatures are validated. The installer checks all 86 embedded files again before installation.
+The build uses the system .NET Framework C# compiler. driver-catalog.json defines brands, names, versions and per-architecture installation entry points. Complete hardware IDs are extracted from original INF model entries, preserving revision/interface specificity and excluding comments and pure parallel-port models. Vendor files are unchanged.
 
-verify.ps1 runs the final EXE in self-test mode. It checks extraction and hashes, simulated x86/x64/ARM64 package eligibility, default selection, deselection, empty-selection disabling and selection argument validation. It renders the actual WPF controls to a PNG without elevation or device installation.
+This version verifies hashes and CAT / EXE signatures for 129 vendor files and includes the matching Prolific response file: 130 embedded files in total. version.json supplies assembly, manifest, window and filename versions plus the displayed update date.
 
-## Publishing a version
+## Modules
 
-1. Update version.json, both changelogs, the usage guide and releases/vVERSION.md.
-2. Build, run verification, review the screenshot and commit the changes.
-3. Create and push an annotated vVERSION tag matching version.json exactly.
+- Catalog.cs loads the embedded inventory and chooses the most specific exact hardware-ID match.
+- DeviceScanner.cs uses SetupAPI and Config Manager to read present devices, status and installed versions without opening COM ports.
+- Installation.cs separates installation policy from its backend; automatic plans require problem code 28, an exact match and a supported architecture.
+- Installer.cs / Installer.xaml implement the default automatic tab, flat manufacturer grids in the manual tab, version/date and GitHub link.
+- SelfTest.cs checks integrity, matching, plans, unplugging/new children, manual selection, a live read-only scan and UI behavior.
 
-~~~powershell
-git tag -a v1.1.0 -m "Release v1.1.0"
-git push origin main
-git push origin v1.1.0
-~~~
+The layout check ensures all nine packages fit the default manual page without expansion or scrolling. If even an independent solid-color probe cannot render in the graphics session, the report explicitly records PNG previews as unavailable and removes stale previews at those paths. Control and layout checks still run. Official publication still requires a screenshot from the current build.
 
-GitHub Actions checks the tag against the application version, builds on Windows, and runs verification. Only successful verification proceeds to a draft release with the versioned EXE, SHA256SUMS.txt, build information, usage guides, verification report and screenshot. The release is published after uploads finish. Existing versions are not overwritten automatically. Workflow logs, tags and commits provide release provenance.
+## Installation behavior
 
-## Installation implementation
+Automatic mode rescans after elevation. INF packages are first staged using [PnPUtil](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax) without /install. Before [DiInstallDevice](https://learn.microsoft.com/en-us/windows/win32/api/newdev/nf-newdev-diinstalldevice) targets an instance, its missing-driver state and exact model match are checked again. Up to three passes handle new serial children belonging to the selected packages; unknown devices are not force-bound.
 
-CP210x, WCH and FTDI use [Windows PnPUtil](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax) with /add-driver <specific-INF> /install. FTDI processes bus and port INFs in order; WCH uses its WIN 1X files. Original INFs and catalogs are preserved.
+Manual mode processes only checked packages with /add-driver <INF> /install. Prolific uses the original InstallShield installer and response file, with exit status and ResultCode validation. Its vendor program may service other matching devices in the family. A differing maintenance flow is reported as incomplete, with the original wizard retained.
 
-The Prolific response file comes from extraction-only mode of the exact vendor 4.5.0.0 installer. The wrapper uses /s /Clone_wait /f1 and /f2 as documented by [InstallShield](https://docs.revenera.com/installshield30helplib/helplibrary/IHelpSetup_EXECmdLine.htm), checking both the process exit status and ResponseResult / ResultCode. Missing success evidence is reported as incomplete, with the original wizard retained for manual use.
+Real installation requires a user action and administrator elevation. Tests use a simulated backend; live checks only scan and never change device drivers. Final scans report missing drivers and other device errors separately.
 
-Files and logs are retained under %ProgramData%/USBSerialDriverSetup/ in separate run directories. The cache parent directory grants write access to Administrators and SYSTEM and read access to standard users. These checks do not replace physical device acceptance on target computers.
+Both modes share post-install state confirmation: wait 600 ms per poll, at least four polls, and require three consecutive equal healthy snapshots. Unready or absent targets receive up to 20 polls. Persistent errors stay visible; failed reads, changing state or missing targets return an unconfirmed result. Snapshot comparison includes instance ID, problem code, driver version and service, excluding scan timestamps. Confirmation is read-only and does not reinstall drivers.
+
+## Publishing
+
+Once publication is authorized, update the channel and bilingual records, review the version, commit, and push the matching vVERSION tag. GitHub Actions then builds, verifies, uploads and publishes. Local preview builds are not published directly. Official builds retain logs and their source commit hash.

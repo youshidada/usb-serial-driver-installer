@@ -2,6 +2,25 @@
 
 [中文](CHANGELOG.md) | **English**
 
+## 1.2.1 — 2026-12-10 (stable)
+
+- Fixed transient serial-device errors shown immediately after installation that disappeared only after a manual rescan.
+- Both install modes now confirm state with repeated read-only scans: wait at least 2.4 seconds and require three consecutive healthy stable snapshots; retry up to 20 times, with approximately 12 seconds of waiting.
+- Persistent errors remain visible. Disappearing devices, changing state and failed scans are reported as unconfirmed instead of falsely successful.
+- Confirmation does not reinstall, restart or disable devices.
+- Added regression checks for recovery, disappearing/reappearing devices, scan failures, oscillating state and persistent errors.
+- Includes the four added driver families, automatic detection, flat manual manufacturer groups and GitHub project link developed in the 1.2.0 preview.
+- Updated version/date and bilingual documentation, with SHA256 checksums, source commit and build verification records.
+
+## 1.2.0 — 2026-12-09 (local preview only; no separate release)
+
+- Added CH348/CH9344 multi-port, CH382/CH384 PCIe, MaxLinear XR21 and ST-LINK packages, bringing the catalog to nine families.
+- Added a default automatic detection tab using exact hardware IDs, installed versions and device problem codes to plan missing drivers only.
+- Rescan after elevation; stage INF files before installing them on still-missing device instances, including newly exposed serial children.
+- Added a manual tab with six flat manufacturer sections, visible names/models/versions and direct checkboxes in rows and columns; nothing is preselected.
+- Added version/update date to the title and a clickable GitHub project link in the footer.
+- Added simulated installation-backend regression checks, a live read-only scan and bilingual documentation. This became the basis of 1.2.1 and was not released separately.
+
 ## 1.1.0 — 2026-12-09
 
 - First GitHub release, maintained in a dedicated public installer repository.

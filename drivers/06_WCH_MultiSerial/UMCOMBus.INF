@@ -1,0 +1,230 @@
+; UMCOMBus.INF
+; Driver for USB TO Multi-Serial V2.2.0
+; For windows 2000/XP/Vista/7/8/8.1/10/11/SERVER 2003/2008/2012/2016/2019/2022/2025
+; Copyright (C) WCH 2025
+; Ver V2.2.0
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=MultiFunction
+ClassGUID={4d36e971-e325-11ce-bfc1-08002be10318}
+Provider=%WinChipHead%
+DriverVer=03/03/2025,2.2.2025.03
+CatalogFile=USB2MCOM.cat
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+[Manufacturer]
+%WinChipHead% = WinChipHead,NT,NTamd64,NTarm64
+
+[WinChipHead]
+%WCH_USB_8SA%  = WCH_USB_8SA_inst, USB\VID_1A86&PID_E017
+%WCH_USB_8SB%  = WCH_USB_8SB_inst, USB\VID_1A86&PID_55D9
+%WCH_USB_16S% = WCH_USB_16S_inst, USB\VID_1A86&PID_E018
+
+[WinChipHead.NT]
+%WCH_USB_8SA%  = WCH_USB_8SA_inst, USB\VID_1A86&PID_E017
+%WCH_USB_8SB%  = WCH_USB_8SB_inst, USB\VID_1A86&PID_55D9
+%WCH_USB_16S% = WCH_USB_16S_inst, USB\VID_1A86&PID_E018
+
+[WinChipHead.NTamd64]
+%WCH_USB_8SA%  = WCH_USB_8SA_inst, USB\VID_1A86&PID_E017
+%WCH_USB_8SB%  = WCH_USB_8SB_inst, USB\VID_1A86&PID_55D9
+%WCH_USB_16S% = WCH_USB_16S_inst, USB\VID_1A86&PID_E018
+
+
+[WinChipHead.NTarm64]
+%WCH_USB_8SA%  = WCH_USB_8SA_inst, USB\VID_1A86&PID_E017
+%WCH_USB_8SB%  = WCH_USB_8SB_inst, USB\VID_1A86&PID_55D9
+%WCH_USB_16S% = WCH_USB_16S_inst, USB\VID_1A86&PID_E018
+
+;8SA
+[WCH_USB_8SA_inst.NT]
+CopyFiles=WCH_USB_8S.CopyFiles.SYS
+
+[WCH_USB_8SA_inst.NT.HW]
+AddReg=WCH_USB_8SA_inst.NT.RegHW
+
+[WCH_USB_8SA_inst.NT.Services]
+Addservice = USB2MCOM, 2, USB2MCOM_Service
+
+[WCH_USB_8SA_inst.NTamd64]
+CopyFiles=WCH_USB_8S.CopyFilesA64.SYS
+
+[WCH_USB_8SA_inst.NTamd64.HW]
+AddReg=WCH_USB_8SA_inst.NT.RegHW
+
+[WCH_USB_8SA_inst.NTamd64.Services]
+Addservice = USB2MCOM_A64, 2, USB2MCOM_ServiceA64
+
+[WCH_USB_8SA_inst.NTarm64]
+CopyFiles=WCH_USB_8S.CopyFilesM64.SYS
+
+[WCH_USB_8SA_inst.NTarm64.HW]
+AddReg=WCH_USB_8SA_inst.NT.RegHW
+
+[WCH_USB_8SA_inst.NTarm64.Services]
+Addservice = USB2MCOM_M64, 2, USB2MCOM_ServiceM64
+
+[WCH_USB_8SA_inst.NT.RegHW]
+HKR,Child0007,HardwareID,,USB2MCOM\USBE017_COM_00
+HKR,Child0006,HardwareID,,USB2MCOM\USBE017_COM_01
+HKR,Child0005,HardwareID,,USB2MCOM\USBE017_COM_02
+HKR,Child0004,HardwareID,,USB2MCOM\USBE017_COM_03
+HKR,Child0003,HardwareID,,USB2MCOM\USBE017_COM_04
+HKR,Child0002,HardwareID,,USB2MCOM\USBE017_COM_05
+HKR,Child0001,HardwareID,,USB2MCOM\USBE017_COM_06
+HKR,Child0000,HardwareID,,USB2MCOM\USBE017_COM_07
+
+
+;8SB
+[WCH_USB_8SB_inst.NT]
+CopyFiles=WCH_USB_8S.CopyFiles.SYS
+
+[WCH_USB_8SB_inst.NT.HW]
+AddReg=WCH_USB_8SB_inst.NT.RegHW
+
+[WCH_USB_8SB_inst.NT.Services]
+Addservice = USB2MCOM, 2, USB2MCOM_Service
+
+[WCH_USB_8SB_inst.NTamd64]
+CopyFiles=WCH_USB_8S.CopyFilesA64.SYS
+
+[WCH_USB_8SB_inst.NTamd64.HW]
+AddReg=WCH_USB_8SB_inst.NT.RegHW
+
+[WCH_USB_8SB_inst.NTamd64.Services]
+Addservice = USB2MCOM_A64, 2, USB2MCOM_ServiceA64
+
+[WCH_USB_8SB_inst.NTarm64]
+CopyFiles=WCH_USB_8S.CopyFilesM64.SYS
+
+[WCH_USB_8SB_inst.NTarm64.HW]
+AddReg=WCH_USB_8SB_inst.NT.RegHW
+
+[WCH_USB_8SB_inst.NTarm64.Services]
+Addservice = USB2MCOM_M64, 2, USB2MCOM_ServiceM64
+
+[WCH_USB_8SB_inst.NT.RegHW]
+HKR,Child0007,HardwareID,,USB2MCOM\USB55D9_COM_00
+HKR,Child0006,HardwareID,,USB2MCOM\USB55D9_COM_01
+HKR,Child0005,HardwareID,,USB2MCOM\USB55D9_COM_02
+HKR,Child0004,HardwareID,,USB2MCOM\USB55D9_COM_03
+HKR,Child0003,HardwareID,,USB2MCOM\USB55D9_COM_04
+HKR,Child0002,HardwareID,,USB2MCOM\USB55D9_COM_05
+HKR,Child0001,HardwareID,,USB2MCOM\USB55D9_COM_06
+HKR,Child0000,HardwareID,,USB2MCOM\USB55D9_COM_07
+
+;16S
+[WCH_USB_16S_inst.NT]
+CopyFiles=WCH_USB_16S.CopyFiles.SYS
+
+[WCH_USB_16S_inst.NT.HW]
+AddReg=WCH_USB_16S_inst.NT.RegHW
+
+[WCH_USB_16S_inst.NT.Services]
+Addservice = USB2MCOM, 2, USB2MCOM_Service
+
+[WCH_USB_16S_inst.NTamd64]
+CopyFiles=WCH_USB_16S.CopyFilesA64.SYS
+
+[WCH_USB_16S_inst.NTamd64.HW]
+AddReg=WCH_USB_16S_inst.NT.RegHW
+
+[WCH_USB_16S_inst.NTamd64.Services]
+Addservice = USB2MCOM_A64, 2, USB2MCOM_ServiceA64
+
+[WCH_USB_16S_inst.NTarm64]
+CopyFiles=WCH_USB_16S.CopyFilesM64.SYS
+
+[WCH_USB_16S_inst.NTarm64.HW]
+AddReg=WCH_USB_16S_inst.NT.RegHW
+
+[WCH_USB_16S_inst.NTarm64.Services]
+Addservice = USB2MCOM_M64, 2, USB2MCOM_ServiceM64
+
+[WCH_USB_16S_inst.NT.RegHW]
+HKR,Child0015,HardwareID,,USB2MCOM\USBE018_COM_00
+HKR,Child0014,HardwareID,,USB2MCOM\USBE018_COM_01
+HKR,Child0013,HardwareID,,USB2MCOM\USBE018_COM_02
+HKR,Child0012,HardwareID,,USB2MCOM\USBE018_COM_03
+HKR,Child0011,HardwareID,,USB2MCOM\USBE018_COM_04
+HKR,Child0010,HardwareID,,USB2MCOM\USBE018_COM_05
+HKR,Child0009,HardwareID,,USB2MCOM\USBE018_COM_06
+HKR,Child0008,HardwareID,,USB2MCOM\USBE018_COM_07
+HKR,Child0007,HardwareID,,USB2MCOM\USBE018_COM_08
+HKR,Child0006,HardwareID,,USB2MCOM\USBE018_COM_09
+HKR,Child0005,HardwareID,,USB2MCOM\USBE018_COM_10
+HKR,Child0004,HardwareID,,USB2MCOM\USBE018_COM_11
+HKR,Child0003,HardwareID,,USB2MCOM\USBE018_COM_12
+HKR,Child0002,HardwareID,,USB2MCOM\USBE018_COM_13
+HKR,Child0001,HardwareID,,USB2MCOM\USBE018_COM_14
+HKR,Child0000,HardwareID,,USB2MCOM\USBE018_COM_15
+
+[USB2MCOM_Service]
+DisplayName    = "USB2MCOM"
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\USB2MCOM.sys
+LoadOrderGroup = Extended Base
+
+[USB2MCOM_ServiceA64]
+DisplayName    = "USB2MCOM_A64"
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\USB2MCOMA64.sys
+LoadOrderGroup = Extended Base
+
+[USB2MCOM_ServiceM64]
+DisplayName    = "USB2MCOM_M64"
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\USB2MCOMM64.sys
+LoadOrderGroup = Extended Base
+
+[WCH_USB_8S.CopyFiles.SYS]
+USB2MCOM.SYS, , , 2
+
+[WCH_USB_8S.CopyFilesA64.SYS]
+USB2MCOMA64.SYS, , , 2
+
+[WCH_USB_8S.CopyFilesM64.SYS]
+USB2MCOMM64.SYS, , , 2
+
+[WCH_USB_16S.CopyFiles.SYS]
+USB2MCOM.SYS, , , 2
+
+[WCH_USB_16S.CopyFilesA64.SYS]
+USB2MCOMA64.SYS, , , 2
+
+[WCH_USB_16S.CopyFilesM64.SYS]
+USB2MCOMM64.SYS, , , 2
+
+[DestinationDirs]
+DefaultDestDir = 10
+WCH_USB_8S.CopyFiles.SYS = 12
+WCH_USB_8S.CopyFilesA64.SYS = 12
+WCH_USB_8S.CopyFilesM64.SYS = 12
+WCH_USB_16S.CopyFiles.SYS = 12
+WCH_USB_16S.CopyFilesA64.SYS = 12
+WCH_USB_16S.CopyFilesM64.SYS = 12
+
+[SourceDisksNames]
+1 = %DISK_NAME%,,,""
+
+[SourceDisksFiles]
+USB2MCOM.sys  = 1
+USB2MCOMA64.sys  = 1
+USB2MCOMM64.sys  = 1
+
+[Strings]
+WinChipHead = "wch.cn"
+WCH_USB_8SA  = "WCH USB=>Multi-SERIAL"
+WCH_USB_8SB  = "WCH USB=>Multi-SERIAL"
+WCH_USB_16S = "WCH USB=>Multi-SERIAL"
+DISK_NAME   = "WCH USB=>Multi-SERIAL Installation Disk"

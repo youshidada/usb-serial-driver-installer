@@ -2,42 +2,46 @@
 
 [中文](README.md) | **English**
 
-A compact offline USB serial driver installer for Windows. It detects the Windows version and native processor architecture, selects compatible bundled drivers by default, and lets you deselect individual packages before installation.
+Detect missing serial drivers automatically or select packages directly from a flat manufacturer layout. The standalone Windows EXE contains the driver files for offline use.
 
-[Download](https://github.com/youshidada/usb-serial-driver-installer/releases/latest) · [Usage](docs/USAGE.en.md) · [Changelog](CHANGELOG.en.md) · [Build and release](docs/DEVELOPMENT.en.md)
+The current stable version is **v1.2.1**, updated **2026-12-10**. It fixes transient device errors immediately after installation by automatically confirming device state.
 
-![Compact installer](assets/installer.png)
+[GitHub project](https://github.com/youshidada/usb-serial-driver-installer) · [Published releases](https://github.com/youshidada/usb-serial-driver-installer/releases/latest) · [Usage](docs/USAGE.en.md) · [Changelog](CHANGELOG.en.md) · [Build guide](docs/DEVELOPMENT.en.md)
 
-## Getting started
+![Automatic detection](assets/installer.png)
 
-1. Download the EXE whose name starts with USBSerialDriverSetup from Releases.
-2. Copy that single EXE to the target Windows computer and open it. Node.js, Python and external driver files are unnecessary; driver files are bundled for offline installation.
-3. Keep the default selection or deselect unwanted drivers, then click the blue install button.
-4. Approve Windows administrator elevation and wait for each selected package to finish.
-5. Reconnect the device and check its COM number under Ports (COM & LPT) in Device Manager.
+## Automatic detection
 
-The installer interface currently uses Chinese. This repository's introduction, usage guide, changelog and release notes are available in Chinese and English using the language links.
+The default tab scans connected devices and displays names, complete hardware IDs, installed versions and device status. Automatic installation requires a missing-driver status, an exact bundled match and a compatible architecture. Healthy, disabled, otherwise abnormal and unknown devices are excluded. A fresh scan runs after elevation, and device state is checked again afterward.
 
-## Included packages
+INF packages are staged first, then installed on device instances that still lack a driver. Prolific uses its original installer, which may also service other matching devices in that family. Remaining missing drivers and other device errors are reported separately; adding a package does not verify physical communication.
 
-| Package | Version | Bundled architectures |
+After installation, repeated read-only scans wait for stable device state instead of immediately displaying a transient error. Confirmation waits at least approximately 2.4 seconds and retries for up to approximately 12 seconds. Persistent errors and disappeared devices remain visible; this phase does not repeat driver installation.
+
+## Manual installation
+
+The second tab displays **driver names, models, versions and checkboxes directly**, arranged in rows and columns by manufacturer. No expansion is required and nothing is checked by default. Select all / clear affects packages supported by the current architecture.
+
+![Manual installation](assets/manual.png)
+
+| Manufacturer | Package / models | Version |
 | --- | --- | --- |
-| Silicon Labs CP210x | 11.5.0.417 | x86 / x64 / ARM64 |
-| WCH CH340 / CH341 | 3.9.2024.09 | x86 / x64 / ARM64 |
-| FTDI bus and serial port | 2.12.36.20 | x86 / x64 |
-| WCH CH343 / CH910x | 2.1.2025.08 | x86 / x64 / ARM64 |
-| Prolific PL2303 / PL23xx | Vendor installer 4.5.0.0 | Selected by the vendor installer |
+| WCH | CH340 / CH341 | 3.9.2024.09 |
+| WCH | CH343 / CH910x | 2.1.2025.08 |
+| WCH | CH348 / CH9344 multi-port | 2.2.2025.03 |
+| WCH | CH382 / CH384 PCIe | 1.6.2025.05 |
+| Silicon Labs | CP210x | 11.5.0.417 |
+| FTDI | USB Serial bus and port | 2.12.36.20 |
+| Prolific | PL2303 / PL23xx vendor installer | 4.5.0.0 |
+| MaxLinear / Exar | XR21 USB UART | 2.7.0.0 |
+| STMicroelectronics | ST-LINK VCP / debug / bridge | 2.0.2 |
 
-Requires Windows 10 version 1803 (build 17134) or later, or Windows 11, with the built-in .NET Framework desktop components. Running on ARM64 also depends on the target system's .NET Framework support. Local execution was verified on x64; other architectures were checked through package-selection logic only.
+## System requirements and records
 
-## Version history
+Requires Windows 10 1803 or later / Windows 11 and the built-in .NET Framework desktop components. Nine families are available on x86 / x64; five are available on ARM64, subject to the target system's .NET Framework support. The application interface currently uses Chinese; documentation provides Chinese / English links.
 
-Each release includes a version tag, Chinese and English release notes, a versioned EXE, SHA256 checksums, build information and a verification report. See the [English changelog](CHANGELOG.en.md) or [中文更新记录](CHANGELOG.md). Pushing a version tag matching version.json triggers GitHub Actions to build, verify and publish the release. Existing releases are not overwritten automatically.
+The title includes the version and update date. The footer links to the GitHub repository. Logs and extracted files remain under %ProgramData%/USBSerialDriverSetup/.
 
-## Installation details
+Builds validate original hashes and CAT / EXE signatures for 129 vendor files. All 130 embedded files are verified again before installation. Self-tests cover missing-only plans, abnormal-device exclusion, disconnection, newly exposed child devices, post-install state confirmation and UI controls. All nine driver families have not yet been validated across multiple physical computers.
 
-The status “已添加 / 已存在” means that the driver package was added or already exists. Actual device operation depends on the chip revision, hardware IDs and Windows driver selection. Older PL2303 TA/TB chips do not support Windows 11. An existing Prolific installation may enter a different maintenance flow; consult its log and use the retained vendor installer when needed.
-
-The wrapper EXE is not publisher-signed and Windows may show an unknown publisher prompt. Vendor signatures remain unchanged. Builds validate original SHA256 checksums and CAT / EXE signatures; embedded files are checked again before installation. Extracted files and logs are retained under %ProgramData%/USBSerialDriverSetup/. The wrapper does not initiate a reboot.
-
-Resource verification, architecture selection and UI controls have been checked. Installation with physical devices on multiple computers has not yet been validated. See [third-party driver records](docs/THIRD_PARTY_DRIVERS.md) for package origins and vendor notices.
+The wrapper is not publisher-signed; vendor signatures are preserved. The application does not initiate a restart. See [third-party records](docs/THIRD_PARTY_DRIVERS.md) for origins and notices.
