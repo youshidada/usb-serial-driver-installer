@@ -2,7 +2,7 @@
 
 [中文](DEVELOPMENT.md) | **English**
 
-The current stable release is v1.2.1. The stable channel in version.json permits publication; development preview builds are rejected by the release workflow.
+The current stable release is v1.3.0 with the stable channel in version.json. The release workflow rejects development preview builds.
 
 From the repository root on Windows:
 
@@ -34,6 +34,14 @@ Manual mode processes only checked packages with /add-driver <INF> /install. Pro
 Real installation requires a user action and administrator elevation. Tests use a simulated backend; live checks only scan and never change device drivers. Final scans report missing drivers and other device errors separately.
 
 Both modes share post-install state confirmation: wait 600 ms per poll, at least four polls, and require three consecutive equal healthy snapshots. Unready or absent targets receive up to 20 polls. Persistent errors stay visible; failed reads, changing state or missing targets return an unconfirmed result. Snapshot comparison includes instance ID, problem code, driver version and service, excluding scan timestamps. Confirmation is read-only and does not reinstall drivers.
+
+## Update module and verification
+
+Updates.cs uses GitHub's anonymous latest-release endpoint and validates stable tags, project origin and versioned asset names/URLs. Downloads use approved GitHub HTTPS hosts with bounded redirects, size and time. SHA-256 comes from the API digest or, only after a download click, the same release's SHA256SUMS.txt. Saving validates a same-directory temporary copy before Windows replaces the user-approved destination. The new EXE is never executed automatically.
+
+UpdateUi.cs / UpdateWindow.xaml provide plain-text notes, destination selection, progress and cancellation. Normal startup checks in parallel with device scanning; elevation restarts do not repeat the check. UpdateTests.cs covers versions, release selection, metadata request boundaries, offline/API failures, notes, no pre-click downloads, integrity and cancelled saves. Self-tests neither contact the real update server nor download real EXEs.
+
+For a separate read-only live API check, run the EXE with --check-update <report-path>. This reports the latest stable version and asset metadata without downloading an installer.
 
 ## Publishing
 

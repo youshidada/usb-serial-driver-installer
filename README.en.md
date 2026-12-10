@@ -4,7 +4,9 @@
 
 Detect missing serial drivers automatically or select packages directly from a flat manufacturer layout. The standalone Windows EXE contains the driver files for offline use.
 
-The current stable version is **v1.2.1**, updated **2026-12-10**. It fixes transient device errors immediately after installation by automatically confirming device state.
+The current stable version is **v1.3.0**, updated **2026-12-10**. Startup checks this project's latest stable GitHub Release and shows its version and release notes. An installer downloads only after an explicit click.
+
+Versions v1.2.1 and earlier do not check for application updates. Install v1.3.0 manually first to check for future versions from within the application.
 
 [GitHub project](https://github.com/youshidada/usb-serial-driver-installer) · [Published releases](https://github.com/youshidada/usb-serial-driver-installer/releases/latest) · [Usage](docs/USAGE.en.md) · [Changelog](CHANGELOG.en.md) · [Build guide](docs/DEVELOPMENT.en.md)
 
@@ -35,6 +37,14 @@ The second tab displays **driver names, models, versions and checkboxes directly
 | Prolific | PL2303 / PL23xx vendor installer | 4.5.0.0 |
 | MaxLinear / Exar | XR21 USB UART | 2.7.0.0 |
 | STMicroelectronics | ST-LINK VCP / debug / bridge | 2.0.2 |
+
+## Application updates (v1.3.0 onward)
+
+Normal startup asynchronously checks this project's latest stable GitHub Release. Numeric version comparison excludes drafts and prereleases. A newer release displays its version and full plain-text release notes. The footer also offers a manual check. Application version checks are independent of missing-device-driver detection.
+
+Checking fetches metadata only. The EXE downloads only after clicking 下载更新 (Download update) and choosing a destination. Size, SHA-256 and executable format are validated before saving. Close the older application and run the new file manually. Downloads can be cancelled; the application does not automatically execute or replace itself or modify drivers as part of updating.
+
+Offline operation, API failures and timeouts do not block driver installation. Checks time out after eight seconds; downloads after ten minutes. The release-page button remains available for browser downloads. Temporary downloads use %LocalAppData%/USBSerialDriverSetup/Updates/.
 
 ## System requirements and records
 

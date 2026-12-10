@@ -4,7 +4,9 @@
 
 自动检测设备缺少的串口驱动，也可以按厂家平铺勾选安装。所有驱动文件内置在一个 Windows EXE 中，可离线使用。
 
-当前正式版本为 **v1.2.1**，更新时间 **2026-12-10**。修复安装后短暂显示串口异常的问题，安装结束会自动复检设备状态。
+当前正式版本为 **v1.3.0**，更新时间 **2026-12-10**。启动时检查本项目 GitHub 最新正式版，显示版本与更新说明，只有点击“下载更新”后才下载安装包。
+
+v1.2.1 及更早版本不具备软件更新检查，需要先手动下载安装 v1.3.0；此后可在软件内检查后续版本。
 
 [GitHub 项目](https://github.com/youshidada/usb-serial-driver-installer) · [已发布版本](https://github.com/youshidada/usb-serial-driver-installer/releases/latest) · [使用说明](docs/USAGE.md) · [更新记录](CHANGELOG.md) · [构建说明](docs/DEVELOPMENT.md)
 
@@ -35,6 +37,14 @@
 | Prolific | PL2303 / PL23xx 原厂程序 | 4.5.0.0 |
 | MaxLinear / Exar | XR21 USB UART | 2.7.0.0 |
 | STMicroelectronics | ST-LINK 虚拟串口 / 调试 / Bridge | 2.0.2 |
+
+## 检查软件更新（v1.3.0 起）
+
+普通启动时异步读取本项目 GitHub 最新正式 Release，与当前版本按数字比较，忽略草稿和预发布版。发现新版后显示版本号和完整更新说明；底部“检查更新”也可手动重试。这里的软件更新与“自动检测”设备缺少驱动是两项独立功能。
+
+检查阶段只读取版本信息，不下载安装包。点击“下载更新”并选择保存位置后才下载对应版本 EXE，校验大小、SHA-256 和程序格式后保存。关闭旧版后手动运行新版；不会自动运行、替换安装器或更改驱动。下载过程中可以取消。
+
+断网、超时或 GitHub API 失败不会阻止驱动检测和离线安装。检查超时为 8 秒，下载超时为 10 分钟；网络不通时也可通过发布页自行下载。临时下载位于 %LocalAppData%/USBSerialDriverSetup/Updates/。
 
 ## 系统与记录
 

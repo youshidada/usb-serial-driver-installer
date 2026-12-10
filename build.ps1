@@ -136,6 +136,8 @@ $compilerArguments = @(
     ('/resource:' + $catalogPath + ',catalog.json'),
     ('/resource:' + (Join-Path $PSScriptRoot 'version.json') + ',version.json'),
     ('/resource:' + (Join-Path $PSScriptRoot 'Installer.xaml') + ',Installer.xaml'),
+    ('/resource:' + (Join-Path $PSScriptRoot 'UpdateWindow.xaml') + ',UpdateWindow.xaml'),
+    ('/reference:' + (Join-Path $framework 'System.Net.Http.dll')),
     ('/reference:' + (Join-Path $framework 'System.IO.Compression.dll')),
     ('/reference:' + (Join-Path $framework 'WPF\WindowsBase.dll')),
     ('/reference:' + (Join-Path $framework 'System.Xaml.dll')),

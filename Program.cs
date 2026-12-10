@@ -13,9 +13,16 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
-        bool diagnostic = args.Length == 2 && (args[0] == "--verify" || args[0] == "--self-test");
+        bool diagnostic = args.Length == 2 && (args[0] == "--verify" || args[0] == "--self-test" || args[0] == "--check-update");
         try
         {
+            if (diagnostic && args[0] == "--check-update")
+            {
+                var latest = Updates.Check("0.0.0", System.Threading.CancellationToken.None).GetAwaiter().GetResult();
+                if (latest == null) throw new InvalidDataException("没有可检查的正式版本。");
+                File.WriteAllText(args[1], "PASS\r\nGitHub metadata-only check\r\nCurrent: " + Catalog.VersionInfo()["version"] + "\r\nLatest stable: " + latest.Version + "\r\nAsset: " + latest.Installer.name + "\r\nSize: " + latest.Installer.size + "\r\nSHA-256: " + Updates.Digest(latest.Installer.digest) + "\r\nNo installer was downloaded.\r\n", Encoding.UTF8);
+                return 0;
+            }
             if (diagnostic) return SelfTest.Verify(args[1], args[0] == "--self-test");
             bool automatic = args.Length == 1 && args[0] == "--auto-install";
             bool manual = args.Length == 2 && args[0] == "--install";
@@ -28,7 +35,12 @@ internal static class Program
             {
                 if (started) return; started = true;
                 if (manual) await installer.StartInstall();
-                else { await installer.RefreshScan(); if (automatic) await installer.StartInstall(); }
+                else
+                {
+                    var updateCheck = automatic ? System.Threading.Tasks.Task.FromResult(0) : installer.CheckForUpdates();
+                    await installer.RefreshScan(); if (automatic) await installer.StartInstall();
+                    await updateCheck;
+                }
             };
             app.Run(installer.Window); return 0;
         }

@@ -1,0 +1,19 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="检查更新"
+        Width="580" Height="480" MinWidth="460" MinHeight="360" WindowStartupLocation="CenterOwner"
+        Background="#F3F6FB" FontFamily="Microsoft YaHei UI, Microsoft YaHei, Segoe UI" FontSize="12"
+        ShowInTaskbar="False" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+  <Grid Background="#F3F6FB"><Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock x:Name="UpdateTitle" Foreground="#17263F" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <TextBlock x:Name="UpdateVersions" Grid.Row="1" Margin="0,8,0,12" Foreground="#63728B"/>
+    <TextBox x:Name="ReleaseNotes" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12" BorderBrush="#DFE7F2" Background="White" Foreground="#24344B"/>
+    <TextBlock x:Name="UpdateStatus" Grid.Row="3" Margin="0,12,0,8" Foreground="#63728B" TextWrapping="Wrap" Text="仅在点击下载后获取安装包。下载完成并校验后，关闭旧版并手动运行新版。"/>
+    <Grid Grid.Row="4">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button x:Name="ReleasePageButton" Content="GitHub 发布页 ↗" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" Foreground="#3669F6" Padding="0,8" Cursor="Hand"/>
+      <Button x:Name="LaterButton" Grid.Column="1" Content="稍后" Margin="10,0" Padding="16,8" Cursor="Hand"/>
+      <Button x:Name="DownloadUpdateButton" Grid.Column="2" Content="下载更新" Padding="16,8" Background="#3669F6" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+    </Grid>
+  </Grid></Grid>
+</Window>

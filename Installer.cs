@@ -13,7 +13,7 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-internal sealed class Installer
+internal sealed partial class Installer
 {
     internal readonly Window Window;
     internal readonly Computer Computer;
@@ -27,7 +27,7 @@ internal sealed class Installer
     internal static Brush Color(string value) { return (Brush)new BrushConverter().ConvertFromString(value); }
     private bool Automatic { get { return Find<TabControl>("MainTabs").SelectedIndex == 0; } }
 
-    internal Installer(Computer computer)
+    internal Installer(Computer computer, IUpdateService updates = null)
     {
         Computer = computer; Drivers = Catalog.Load();
         using (var xaml = Bundle.Resource("Installer.xaml")) Window = (Window)XamlReader.Load(xaml);
@@ -55,6 +55,7 @@ internal sealed class Installer
         Find<TabControl>("MainTabs").SelectionChanged += delegate { UpdateControls(); };
         Find<Button>("GithubButton").Tag = Catalog.RepositoryUrl;
         Find<Button>("GithubButton").Click += delegate { Open(Catalog.RepositoryUrl, ""); };
+        InitializeUpdates(updates);
         Find<Button>("DeviceManagerButton").Click += delegate { Open(WindowsInstallationBackend.SystemTool("mmc.exe"), WindowsInstallationBackend.Quote(WindowsInstallationBackend.SystemTool("devmgmt.msc"))); };
         Find<Button>("LogButton").Click += delegate { if (logPath != null) Open(WindowsInstallationBackend.SystemTool("notepad.exe"), WindowsInstallationBackend.Quote(logPath)); };
         Window.Closing += delegate(object sender, CancelEventArgs e) { if (installing) { e.Cancel = true; SetStatus("正在安装", "请等待当前驱动安装完成后再关闭窗口。"); } };
@@ -100,16 +101,17 @@ internal sealed class Installer
         int needed = Scan == null ? 0 : Scan.MissingPackages.Length;
         Find<TextBlock>("SelectionCount").Text = Automatic ? (scanning ? "正在检测设备…" : Scan == null ? "请先检测已连接设备" : needed > 0 ? needed + " 类驱动可自动安装" : Scan.MissingCount > 0 ? "部分设备需要厂商驱动" : "未发现缺少驱动的设备") : "已选择 " + manual + " / " + Drivers.Length + " 项驱动";
         Find<Button>("InstallButton").Content = installing ? "正在安装，请稍候…" : Automatic ? "自动安装缺失驱动 →" : "安装所选驱动 →";
-        Find<Button>("InstallButton").IsEnabled = !installing && !scanning && Computer.Supported && (Automatic ? Scan != null && needed > 0 : manual > 0);
-        Find<Button>("ScanButton").IsEnabled = !scanning && !installing;
-        Find<Button>("SelectAllButton").IsEnabled = !installing;
-        Find<TabControl>("MainTabs").IsEnabled = !installing;
-        foreach (var driver in Drivers) Checks[driver.Id].IsEnabled = !installing && Computer.Supports(driver);
+        Find<Button>("InstallButton").IsEnabled = !installing && !scanning && !downloadingUpdate && Computer.Supported && (Automatic ? Scan != null && needed > 0 : manual > 0);
+        Find<Button>("ScanButton").IsEnabled = !scanning && !installing && !downloadingUpdate;
+        Find<Button>("SelectAllButton").IsEnabled = !installing && !downloadingUpdate;
+        Find<TabControl>("MainTabs").IsEnabled = !installing && !downloadingUpdate;
+        foreach (var driver in Drivers) Checks[driver.Id].IsEnabled = !installing && !downloadingUpdate && Computer.Supports(driver);
+        UpdateUpdateControls();
     }
 
     internal async Task RefreshScan()
     {
-        if (scanning || installing) return;
+        if (scanning || installing || downloadingUpdate) return;
         scanning = true; Scan = null; Find<TextBlock>("ScanSummary").Text = "正在检测已连接设备…"; Find<TextBlock>("ScanDetail").Text = "读取设备状态、硬件 ID 和已安装驱动。"; UpdateControls();
         try { ApplyScan(await Task.Run(() => DeviceScanner.Scan(Computer, Drivers))); }
         catch (Exception ex) { Find<TextBlock>("ScanSummary").Text = "检测未完成"; Find<TextBlock>("ScanDetail").Text = ex.Message + " 请点击重新检测。"; }
@@ -141,7 +143,7 @@ internal sealed class Installer
     private void Log(string text) { if (logPath != null) File.AppendAllText(logPath, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + text + Environment.NewLine, Encoding.UTF8); }
     internal async Task StartInstall()
     {
-        if (installing || scanning) return;
+        if (installing || scanning || downloadingUpdate) return;
         bool automatic = Automatic; var selected = Drivers.Where(d => Checks[d.Id].IsChecked == true && Computer.Supports(d)).ToArray();
         if (!automatic && selected.Length == 0) return;
         if (!WindowsInstallationBackend.IsAdministrator())

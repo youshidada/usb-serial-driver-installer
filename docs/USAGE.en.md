@@ -2,7 +2,7 @@
 
 [中文](USAGE.md) | **English**
 
-The current stable version is v1.2.1, updated 2026-12-10. Copy the standalone EXE to the target Windows computer; driver files are embedded.
+The current stable version is v1.3.0, updated 2026-12-10. Copy the standalone EXE to the target Windows computer; driver files are embedded.
 
 ## Automatic detection
 
@@ -21,6 +21,14 @@ The second tab, 手动安装, shows driver names, models, versions and checkboxe
 WCH groups CH340/CH341, CH343/CH910x, CH348/CH9344 and CH382/CH384 together. Silicon Labs, FTDI, Prolific, MaxLinear / Exar and STMicroelectronics have separate groups: nine families across six brands.
 
 Click 安装所选驱动, approve elevation, and reconnect the device afterward. Check its COM number under Device Manager → Ports (COM & LPT).
+
+## Application updates (v1.3.0 onward)
+
+Normal startup checks this project's latest stable GitHub Release in the background. The footer supports manual retries. A newer release shows both versions and full plain-text release notes; drafts, prereleases and older versions are excluded. Checking downloads metadata only.
+
+Click 下载更新 (Download update) and choose a destination to download the versioned EXE. Closing the update window cancels a download. Size, SHA-256 and executable format are checked before saving. Close the older application and run the new file manually; the application does not automatically execute or replace itself. Downloads and driver installation cannot run concurrently.
+
+Checks time out after eight seconds; offline/API failures do not block device detection or offline driver installation. The release-page button opens GitHub in a browser as an alternative. Published v1.2.1 lacks this feature: manually obtain an update-capable build first.
 
 ## Project and logs
 

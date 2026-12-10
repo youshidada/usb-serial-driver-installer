@@ -84,6 +84,10 @@
       </StackPanel>
       <Button x:Name="InstallButton" Content="自动安装缺失驱动 →" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#3669F6" Foreground="White" BorderThickness="0" Padding="20,11" FontSize="12" FontWeight="SemiBold"/>
     </Grid></Border>
-    <Button Grid.Row="4" x:Name="GithubButton" Content="GitHub · github.com/youshidada/usb-serial-driver-installer ↗" Background="White" BorderThickness="0" Foreground="#7386A6" FontSize="10.5" Padding="4,4" ToolTip="访问项目主页、查看更新和反馈问题"/>
+    <Grid Grid.Row="4" Background="White">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button x:Name="GithubButton" Content="GitHub · github.com/youshidada/usb-serial-driver-installer ↗" Background="White" BorderThickness="0" Foreground="#7386A6" FontSize="10.5" Padding="4,4" ToolTip="访问项目主页、查看更新和反馈问题"/>
+      <Button x:Name="CheckUpdateButton" Grid.Column="1" Content="检查更新" Background="White" BorderThickness="0" Foreground="#3669F6" FontSize="10.5" Padding="8,4" Margin="0,0,6,0"/>
+    </Grid>
   </Grid>
 </Window>

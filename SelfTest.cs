@@ -130,12 +130,13 @@ internal static class SelfTest
             Check(unreadableResult.VerificationPending && unreadableResult.VerificationScans == InstallationEngine.ConfirmationLimit, "Failed verification scans were reported as confirmed");
             report.AppendLine("Post-install confirmation: transient errors, missing/reappearing devices, failed reads, state oscillation, bounded permanent errors and read-only retries passed for both install modes");
 
+            UpdateTests.Verify(report, root);
             var live = DeviceScanner.Scan(computer, packages);
             report.AppendLine("Live read-only scan: " + live.Devices.Length + " relevant devices, " + live.MissingCount + " missing, " + live.AbnormalCount + " abnormal");
             if (ui)
             {
                 RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-                new Application(); var installer = new Installer(computer);
+                new Application(); var updateService = new UpdateTests.Service(); var installer = new Installer(computer, updateService);
                 Check(installer.Find<TabControl>("MainTabs").SelectedIndex == 0, "Automatic tab is not the default");
                 Check(installer.Checks.Values.All(c => c.IsChecked != true), "Manual packages were preselected");
                 Check(!installer.Find<Button>("InstallButton").IsEnabled, "Install enabled before a valid scan");
@@ -158,6 +159,7 @@ internal static class SelfTest
                 var scroller = installer.Find<ScrollViewer>("ManualScroller");
                 Check(scroller.ExtentHeight <= scroller.ViewportHeight + 1, "Manual packages do not all fit the default window");
                 report.AppendLine("Manual layout: all nine package checkboxes fit without expansion or scrolling; extent=" + scroller.ExtentHeight.ToString("F1") + ", viewport=" + scroller.ViewportHeight.ToString("F1"));
+                UpdateTests.VerifyUi(installer, updateService, report, reportPath);
                 installer.Window.Close();
                 report.AppendLine("UI: automatic default tab, empty manual defaults, six flat brand groups, all driver names/versions visible, checkbox transfer, state-based install button, title/date and GitHub link passed");
                 report.AppendLine(autoRendered && manualRendered ? "PNG previews: generated" : "PNG previews: unavailable in this graphics session (even the independent solid-color rendering probe returned no pixels). Layout and control checks above completed.");
@@ -173,14 +175,18 @@ internal static class SelfTest
     }
     private static bool Render(Installer installer, string path)
     {
-        var content = (FrameworkElement)installer.Window.Content;
+        return RenderWindow(installer.Window, path);
+    }
+    internal static bool RenderWindow(Window window, string path)
+    {
+        var content = (FrameworkElement)window.Content;
         // Render an independent visual tree so a hidden test process cannot
         // inherit the native window's hidden visibility state.
-        installer.Window.Content = null;
-        if (!content.Resources.MergedDictionaries.Contains(installer.Window.Resources)) content.Resources.MergedDictionaries.Add(installer.Window.Resources);
-        System.Windows.Documents.TextElement.SetFontFamily(content, installer.Window.FontFamily);
-        System.Windows.Documents.TextElement.SetFontSize(content, installer.Window.FontSize);
-        int width = (int)installer.Window.Width - 16, height = (int)installer.Window.Height - 39;
+        window.Content = null;
+        if (!content.Resources.MergedDictionaries.Contains(window.Resources)) content.Resources.MergedDictionaries.Add(window.Resources);
+        System.Windows.Documents.TextElement.SetFontFamily(content, window.FontFamily);
+        System.Windows.Documents.TextElement.SetFontSize(content, window.FontSize);
+        int width = (int)window.Width - 16, height = (int)window.Height - 39;
         var sourceParameters = new System.Windows.Interop.HwndSourceParameters("DriverInstallerPreview") {
             Width = width, Height = height, PositionX = -16000, PositionY = -16000,
             WindowStyle = unchecked((int)0x90000000), ExtendedWindowStyle = 0x08000080
@@ -219,6 +225,6 @@ internal static class SelfTest
         finally { source.RootVisual = null; }
         }
         }
-        finally { installer.Window.Content = content; }
+        finally { window.Content = content; }
     }
 }

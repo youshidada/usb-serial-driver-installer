@@ -2,6 +2,15 @@
 
 [中文](CHANGELOG.md) | **English**
 
+## 1.3.0 — 2026-12-10 (stable)
+
+- Check this project's latest stable GitHub Release asynchronously on normal startup, using numeric version comparison and excluding drafts/prereleases.
+- Show newer versions and full release notes; add a footer check/retry control.
+- Download a versioned EXE only after an explicit click and destination selection. Validate size, SHA-256 and executable format before saving; support cancellation without automatically launching or replacing the application.
+- Keep offline driver installation independent of network/API failures. Downloads and driver installation cannot run concurrently.
+- Add coverage for metadata-only requests, versions, release selection, offline/API failures, notes, click-gated downloads, integrity and safe cancellation.
+- Update stable version records, bilingual documentation, release notes and screenshots. Versions v1.2.1 and earlier need a first manual download of v1.3.0.
+
 ## 1.2.1 — 2026-12-10 (stable)
 
 - Fixed transient serial-device errors shown immediately after installation that disappeared only after a manual rescan.
